@@ -1,0 +1,82 @@
+server:
+  address: localhost:8080
+  read_timeout: 5s
+  write_timeout: 10s
+  shutdown_timeout: 10s
+
+aggregation:
+  provider_timeout: 2s
+  cache:
+    size: 1000
+    ttl: 5m
+
+# The cache of a provider is only used by its SearchWithCache.
+providers:
+  garuda_indonesia:
+    cache:
+      size: 1000
+      ttl: 5m
+    rate_limit:
+      per_second: 10
+      burst: 10
+    retry:
+      attempts: 3
+      base_delay: 100ms
+
+  lion_air:
+    cache:
+      size: 1000
+      ttl: 5m
+    rate_limit:
+      per_second: 10
+      burst: 10
+    retry:
+      attempts: 3
+      base_delay: 100ms
+
+  batik_air:
+    cache:
+      size: 1000
+      ttl: 5m
+    rate_limit:
+      per_second: 10
+      burst: 10
+    retry:
+      attempts: 3
+      base_delay: 100ms
+
+  airasia:
+    cache:
+      size: 1000
+      ttl: 5m
+    rate_limit:
+      per_second: 10
+      burst: 10
+    retry:
+      attempts: 3
+      base_delay: 100ms
+
+# How much each property counts in the best value score; must add up to 1.
+best_value:
+  price_weight: 0.6
+  duration_weight: 0.25
+  stops_weight: 0.15
+
+# Simulated behaviour of the airline APIs, not needed with real ones.
+mock:
+  garuda_indonesia:
+    min_delay: 50ms
+    max_delay: 100ms
+    success_rate: 1
+  lion_air:
+    min_delay: 100ms
+    max_delay: 200ms
+    success_rate: 1
+  batik_air:
+    min_delay: 200ms
+    max_delay: 400ms
+    success_rate: 1
+  airasia:
+    min_delay: 50ms
+    max_delay: 150ms
+    success_rate: 0.9

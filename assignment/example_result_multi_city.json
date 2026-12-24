@@ -1,0 +1,648 @@
+{
+  "trips": [
+    {
+      "search_criteria": {
+        "origin": "CGK",
+        "destination": "DPS",
+        "departure_date": "2025-12-15",
+        "passengers": 1,
+        "cabin_class": "economy"
+      },
+      "metadata": {
+        "total_results": 13,
+        "providers_queried": 4,
+        "providers_succeeded": 4,
+        "providers_failed": 0,
+        "search_time_ms": 384,
+        "cache_hit": false
+      },
+      "flights": [
+        {
+          "id": "QZ532_AirAsia",
+          "provider": "AirAsia",
+          "airline": {
+            "name": "AirAsia",
+            "code": "QZ"
+          },
+          "flight_number": "QZ532",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T19:30:00+07:00",
+            "timestamp": 1765801800
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T22:10:00+08:00",
+            "timestamp": 1765807800
+          },
+          "duration": {
+            "total_minutes": 100,
+            "formatted": "1h 40m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 595000,
+            "currency": "IDR",
+            "formatted": "Rp595.000"
+          },
+          "available_seats": 72,
+          "cabin_class": "economy",
+          "aircraft": null,
+          "amenities": [],
+          "baggage": {
+            "carry_on": "Cabin baggage only",
+            "checked": "Additional fee"
+          }
+        },
+        {
+          "id": "QZ520_AirAsia",
+          "provider": "AirAsia",
+          "airline": {
+            "name": "AirAsia",
+            "code": "QZ"
+          },
+          "flight_number": "QZ520",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T04:45:00+07:00",
+            "timestamp": 1765748700
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T07:25:00+08:00",
+            "timestamp": 1765754700
+          },
+          "duration": {
+            "total_minutes": 100,
+            "formatted": "1h 40m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 650000,
+            "currency": "IDR",
+            "formatted": "Rp650.000"
+          },
+          "available_seats": 67,
+          "cabin_class": "economy",
+          "aircraft": null,
+          "amenities": [],
+          "baggage": {
+            "carry_on": "Cabin baggage only",
+            "checked": "Additional fee"
+          }
+        },
+        {
+          "id": "QZ524_AirAsia",
+          "provider": "AirAsia",
+          "airline": {
+            "name": "AirAsia",
+            "code": "QZ"
+          },
+          "flight_number": "QZ524",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T10:00:00+07:00",
+            "timestamp": 1765767600
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T12:45:00+08:00",
+            "timestamp": 1765773900
+          },
+          "duration": {
+            "total_minutes": 105,
+            "formatted": "1h 45m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 720000,
+            "currency": "IDR",
+            "formatted": "Rp720.000"
+          },
+          "available_seats": 54,
+          "cabin_class": "economy",
+          "aircraft": null,
+          "amenities": [],
+          "baggage": {
+            "carry_on": "Cabin baggage only",
+            "checked": "Additional fee"
+          }
+        },
+        {
+          "id": "QZ7250_AirAsia",
+          "provider": "AirAsia",
+          "airline": {
+            "name": "AirAsia",
+            "code": "QZ"
+          },
+          "flight_number": "QZ7250",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T15:15:00+07:00",
+            "timestamp": 1765786500
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T20:35:00+08:00",
+            "timestamp": 1765802100
+          },
+          "duration": {
+            "total_minutes": 260,
+            "formatted": "4h 20m"
+          },
+          "stops": 1,
+          "price": {
+            "amount": 485000,
+            "currency": "IDR",
+            "formatted": "Rp485.000"
+          },
+          "available_seats": 88,
+          "cabin_class": "economy",
+          "aircraft": null,
+          "amenities": [],
+          "baggage": {
+            "carry_on": "Cabin baggage only",
+            "checked": "Additional fee"
+          }
+        },
+        {
+          "id": "JT742_LionAir",
+          "provider": "Lion Air",
+          "airline": {
+            "name": "Lion Air",
+            "code": "JT"
+          },
+          "flight_number": "JT742",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T11:45:00+07:00",
+            "timestamp": 1765773900
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T14:35:00+08:00",
+            "timestamp": 1765780500
+          },
+          "duration": {
+            "total_minutes": 110,
+            "formatted": "1h 50m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 890000,
+            "currency": "IDR",
+            "formatted": "Rp890.000"
+          },
+          "available_seats": 38,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-800",
+          "amenities": [],
+          "baggage": {
+            "carry_on": "7 kg",
+            "checked": "20 kg"
+          }
+        },
+        {
+          "id": "JT740_LionAir",
+          "provider": "Lion Air",
+          "airline": {
+            "name": "Lion Air",
+            "code": "JT"
+          },
+          "flight_number": "JT740",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T05:30:00+07:00",
+            "timestamp": 1765751400
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T08:15:00+08:00",
+            "timestamp": 1765757700
+          },
+          "duration": {
+            "total_minutes": 105,
+            "formatted": "1h 45m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 950000,
+            "currency": "IDR",
+            "formatted": "Rp950.000"
+          },
+          "available_seats": 45,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-900ER",
+          "amenities": [],
+          "baggage": {
+            "carry_on": "7 kg",
+            "checked": "20 kg"
+          }
+        },
+        {
+          "id": "ID6514_BatikAir",
+          "provider": "Batik Air",
+          "airline": {
+            "name": "Batik Air",
+            "code": "ID"
+          },
+          "flight_number": "ID6514",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T07:15:00+07:00",
+            "timestamp": 1765757700
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T10:00:00+08:00",
+            "timestamp": 1765764000
+          },
+          "duration": {
+            "total_minutes": 105,
+            "formatted": "1h 45m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 1100000,
+            "currency": "IDR",
+            "formatted": "Rp1.100.000"
+          },
+          "available_seats": 32,
+          "cabin_class": "economy",
+          "aircraft": "Airbus A320",
+          "amenities": [
+            "snack",
+            "beverage"
+          ],
+          "baggage": {
+            "carry_on": "7kg",
+            "checked": "20kg"
+          }
+        },
+        {
+          "id": "ID6520_BatikAir",
+          "provider": "Batik Air",
+          "airline": {
+            "name": "Batik Air",
+            "code": "ID"
+          },
+          "flight_number": "ID6520",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T13:30:00+07:00",
+            "timestamp": 1765780200
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T16:20:00+08:00",
+            "timestamp": 1765786800
+          },
+          "duration": {
+            "total_minutes": 110,
+            "formatted": "1h 50m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 1180000,
+            "currency": "IDR",
+            "formatted": "Rp1.180.000"
+          },
+          "available_seats": 18,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-800",
+          "amenities": [
+            "meal",
+            "beverage",
+            "entertainment"
+          ],
+          "baggage": {
+            "carry_on": "7kg",
+            "checked": "20kg"
+          }
+        },
+        {
+          "id": "GA400_GarudaIndonesia",
+          "provider": "Garuda Indonesia",
+          "airline": {
+            "name": "Garuda Indonesia",
+            "code": "GA"
+          },
+          "flight_number": "GA400",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T06:00:00+07:00",
+            "timestamp": 1765753200
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T08:50:00+08:00",
+            "timestamp": 1765759800
+          },
+          "duration": {
+            "total_minutes": 110,
+            "formatted": "1h 50m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 1250000,
+            "currency": "IDR",
+            "formatted": "Rp1.250.000"
+          },
+          "available_seats": 28,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-800",
+          "amenities": [
+            "wifi",
+            "meal",
+            "entertainment"
+          ],
+          "baggage": {
+            "carry_on": "1 piece",
+            "checked": "2 pieces"
+          }
+        },
+        {
+          "id": "GA410_GarudaIndonesia",
+          "provider": "Garuda Indonesia",
+          "airline": {
+            "name": "Garuda Indonesia",
+            "code": "GA"
+          },
+          "flight_number": "GA410",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T09:30:00+07:00",
+            "timestamp": 1765765800
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T12:25:00+08:00",
+            "timestamp": 1765772700
+          },
+          "duration": {
+            "total_minutes": 115,
+            "formatted": "1h 55m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 1450000,
+            "currency": "IDR",
+            "formatted": "Rp1.450.000"
+          },
+          "available_seats": 15,
+          "cabin_class": "economy",
+          "aircraft": "Airbus A330-300",
+          "amenities": [
+            "wifi",
+            "power_outlet",
+            "meal",
+            "entertainment"
+          ],
+          "baggage": {
+            "carry_on": "1 piece",
+            "checked": "2 pieces"
+          }
+        },
+        {
+          "id": "JT650_LionAir",
+          "provider": "Lion Air",
+          "airline": {
+            "name": "Lion Air",
+            "code": "JT"
+          },
+          "flight_number": "JT650",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T16:20:00+07:00",
+            "timestamp": 1765790400
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T21:10:00+08:00",
+            "timestamp": 1765804200
+          },
+          "duration": {
+            "total_minutes": 230,
+            "formatted": "3h 50m"
+          },
+          "stops": 1,
+          "price": {
+            "amount": 780000,
+            "currency": "IDR",
+            "formatted": "Rp780.000"
+          },
+          "available_seats": 52,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-800",
+          "amenities": [],
+          "baggage": {
+            "carry_on": "7 kg",
+            "checked": "20 kg"
+          }
+        },
+        {
+          "id": "ID7042_BatikAir",
+          "provider": "Batik Air",
+          "airline": {
+            "name": "Batik Air",
+            "code": "ID"
+          },
+          "flight_number": "ID7042",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T18:45:00+07:00",
+            "timestamp": 1765799100
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T23:50:00+08:00",
+            "timestamp": 1765813800
+          },
+          "duration": {
+            "total_minutes": 245,
+            "formatted": "4h 5m"
+          },
+          "stops": 1,
+          "price": {
+            "amount": 950000,
+            "currency": "IDR",
+            "formatted": "Rp950.000"
+          },
+          "available_seats": 41,
+          "cabin_class": "economy",
+          "aircraft": "Airbus A320",
+          "amenities": [
+            "snack"
+          ],
+          "baggage": {
+            "carry_on": "7kg",
+            "checked": "20kg"
+          }
+        },
+        {
+          "id": "GA315_GarudaIndonesia",
+          "provider": "Garuda Indonesia",
+          "airline": {
+            "name": "Garuda Indonesia",
+            "code": "GA"
+          },
+          "flight_number": "GA315",
+          "departure": {
+            "airport": "CGK",
+            "city": "Jakarta",
+            "datetime": "2025-12-15T14:00:00+07:00",
+            "timestamp": 1765782000
+          },
+          "arrival": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-15T18:45:00+08:00",
+            "timestamp": 1765795500
+          },
+          "duration": {
+            "total_minutes": 225,
+            "formatted": "3h 45m"
+          },
+          "stops": 1,
+          "price": {
+            "amount": 1850000,
+            "currency": "IDR",
+            "formatted": "Rp1.850.000"
+          },
+          "available_seats": 22,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737",
+          "amenities": [],
+          "baggage": {
+            "carry_on": "1 piece",
+            "checked": "2 pieces"
+          }
+        }
+      ]
+    },
+    {
+      "search_criteria": {
+        "origin": "DPS",
+        "destination": "SUB",
+        "departure_date": "2025-12-18",
+        "passengers": 1,
+        "cabin_class": "economy"
+      },
+      "metadata": {
+        "total_results": 2,
+        "providers_queried": 4,
+        "providers_succeeded": 4,
+        "providers_failed": 0,
+        "search_time_ms": 315,
+        "cache_hit": false
+      },
+      "flights": [
+        {
+          "id": "JT902_LionAir",
+          "provider": "Lion Air",
+          "airline": {
+            "name": "Lion Air",
+            "code": "JT"
+          },
+          "flight_number": "JT902",
+          "departure": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-18T09:00:00+08:00",
+            "timestamp": 1766019600
+          },
+          "arrival": {
+            "airport": "SUB",
+            "city": "Surabaya",
+            "datetime": "2025-12-18T09:05:00+07:00",
+            "timestamp": 1766023500
+          },
+          "duration": {
+            "total_minutes": 65,
+            "formatted": "1h 5m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 550000,
+            "currency": "IDR",
+            "formatted": "Rp550.000"
+          },
+          "available_seats": 38,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-900ER",
+          "amenities": [],
+          "baggage": {
+            "carry_on": "7 kg",
+            "checked": "20 kg"
+          }
+        },
+        {
+          "id": "GA902_GarudaIndonesia",
+          "provider": "Garuda Indonesia",
+          "airline": {
+            "name": "Garuda Indonesia",
+            "code": "GA"
+          },
+          "flight_number": "GA902",
+          "departure": {
+            "airport": "DPS",
+            "city": "Denpasar",
+            "datetime": "2025-12-18T13:00:00+08:00",
+            "timestamp": 1766034000
+          },
+          "arrival": {
+            "airport": "SUB",
+            "city": "Surabaya",
+            "datetime": "2025-12-18T13:10:00+07:00",
+            "timestamp": 1766038200
+          },
+          "duration": {
+            "total_minutes": 70,
+            "formatted": "1h 10m"
+          },
+          "stops": 0,
+          "price": {
+            "amount": 980000,
+            "currency": "IDR",
+            "formatted": "Rp980.000"
+          },
+          "available_seats": 17,
+          "cabin_class": "economy",
+          "aircraft": "Boeing 737-800",
+          "amenities": [
+            "wifi",
+            "meal"
+          ],
+          "baggage": {
+            "carry_on": "1 piece",
+            "checked": "2 pieces"
+          }
+        }
+      ]
+    }
+  ]
+}
