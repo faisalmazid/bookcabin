@@ -222,8 +222,6 @@ best_value:
 
 **Invalid flights are skipped and logged**, for example when the arrival is not after the departure or a required field is missing. Missing optional fields are accepted. Prices must be in IDR, because they are compared directly.
 
-**Price comparison** is done across providers for the same route and date, because no flight in the supplied data is sold by more than one provider.
-
 ### Provider middleware
 
 Caching, retries and rate limiting are not written into the repos. They are generic middleware in `internal/pkg/middleware`, which wrap any call of the form `func(ctx, request) (response, error)`:
