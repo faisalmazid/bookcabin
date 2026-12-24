@@ -1,0 +1,136 @@
+# Start the server first: go run ./cmd/server
+# Restart it before a demo, so that 1.1 is not answered from the cache.
+# Run the requests from top to bottom.
+# 2.1 and 3.1 need the demo data: in internal/mock/mock.go, embed demo/<file>.json instead of <file>.json.
+
+@baseUrl = http://127.0.0.1:8080/api/v1/flights/search
+
+### 1.1 One way: basic search
+# Expected: 13 flights, cache_hit false, QZ532 first (best value)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "returnDate": null,
+  "passengers": 1,
+  "cabinClass": "economy"
+}
+
+### 1.2 One way: same search, cheapest first
+# Expected: 13 flights, cache_hit true, QZ7250 first (Rp485.000)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "passengers": 1,
+  "cabinClass": "economy",
+  "sortBy": "price_asc"
+}
+
+### 1.3 One way: direct flights up to Rp1.000.000
+# Expected: 5 flights, all direct: QZ532, QZ520, QZ524, JT742, JT740
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "passengers": 1,
+  "cabinClass": "economy",
+  "sortBy": "price_asc",
+  "filters": { "maxStops": 0, "maxPrice": 1000000 }
+}
+
+### 1.4 One way: Garuda Indonesia and Batik Air, departing 06:00 to 12:00
+# Expected: 3 flights in order of departure: GA400, ID6514, GA410
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "passengers": 1,
+  "cabinClass": "economy",
+  "sortBy": "departure_time",
+  "filters": {
+    "airlines": ["GA", "Batik Air"],
+    "departureTime": { "from": "06:00", "to": "12:00" }
+  }
+}
+
+### 1.5 One way: invalid request
+# Expected: status 400, listing all three problems
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "CGK",
+  "departureDate": "15-12-2025",
+  "passengers": 0,
+  "cabinClass": "economy"
+}
+
+### 2.1 Round trip: basic search
+# Expected: 13 flights and 4 return_flights, QZ901 first (without the demo data: return_flights is [])
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "returnDate": "2025-12-20",
+  "passengers": 1,
+  "cabinClass": "economy"
+}
+
+### 2.2 Round trip: return before departure
+# Expected: status 400, returnDate must not be before departureDate
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "origin": "CGK",
+  "destination": "DPS",
+  "departureDate": "2025-12-15",
+  "returnDate": "2025-12-10",
+  "passengers": 1,
+  "cabinClass": "economy"
+}
+
+### 3.1 Multi-city: Jakarta to Bali to Surabaya to Jakarta
+# Expected: 3 trips with 13, 4 and 4 flights; cache_hit is true for the first trip only (without the demo data: 13, 0 and 0)
+POST {{baseUrl}}/multi-city
+Content-Type: application/json
+
+{
+  "segments": [
+    { "origin": "CGK", "destination": "DPS", "departureDate": "2025-12-15" },
+    { "origin": "DPS", "destination": "SUB", "departureDate": "2025-12-18" },
+    { "origin": "SUB", "destination": "CGK", "departureDate": "2025-12-20" }
+  ],
+  "passengers": 1,
+  "cabinClass": "economy"
+}
+
+### 3.2 Multi-city: only one route
+# Expected: status 400, segments must contain 2 to 5 routes
+POST {{baseUrl}}/multi-city
+Content-Type: application/json
+
+{
+  "segments": [
+    { "origin": "CGK", "destination": "DPS", "departureDate": "2025-12-15" }
+  ],
+  "passengers": 1,
+  "cabinClass": "economy"
+}
