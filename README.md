@@ -48,9 +48,87 @@ Invoke-RestMethod http://127.0.0.1:8080/api/v1/flights/search -Method Post -Body
 }' | ConvertTo-Json -Depth 10
 ```
 
-The response has the format of the supplied `assignment/expected_result.json`, plus `price.formatted` (for example `Rp1.250.000`).
+Example response, shortened to one of the 13 flights:
 
-For a **round trip**, set `returnDate`. The return flights are listed in `return_flights`, which is absent from one-way results.
+```json
+{
+  "search_criteria": {
+    "origin": "CGK",
+    "destination": "DPS",
+    "departure_date": "2025-12-15",
+    "passengers": 1,
+    "cabin_class": "economy"
+  },
+  "metadata": {
+    "total_results": 13,
+    "providers_queried": 4,
+    "providers_succeeded": 4,
+    "providers_failed": 0,
+    "search_time_ms": 306,
+    "cache_hit": false
+  },
+  "flights": [
+    {
+      "id": "GA400_GarudaIndonesia",
+      "provider": "Garuda Indonesia",
+      "airline": {
+        "name": "Garuda Indonesia",
+        "code": "GA"
+      },
+      "flight_number": "GA400",
+      "departure": {
+        "airport": "CGK",
+        "city": "Jakarta",
+        "datetime": "2025-12-15T06:00:00+07:00",
+        "timestamp": 1765753200
+      },
+      "arrival": {
+        "airport": "DPS",
+        "city": "Denpasar",
+        "datetime": "2025-12-15T08:50:00+08:00",
+        "timestamp": 1765759800
+      },
+      "duration": {
+        "total_minutes": 110,
+        "formatted": "1h 50m"
+      },
+      "stops": 0,
+      "price": {
+        "amount": 1250000,
+        "currency": "IDR",
+        "formatted": "Rp1.250.000"
+      },
+      "available_seats": 28,
+      "cabin_class": "economy",
+      "aircraft": "Boeing 737-800",
+      "amenities": [
+        "wifi",
+        "meal",
+        "entertainment"
+      ],
+      "baggage": {
+        "carry_on": "1 piece",
+        "checked": "2 pieces"
+      }
+    }
+  ]
+}
+```
+
+This is the format of the supplied `assignment/expected_result.json`, plus `price.formatted`. `aircraft` is `null` when the provider does not send it.
+
+For a **round trip**, set `returnDate`. The return flights are listed in `return_flights`, which is absent from one-way results:
+
+```
+{
+  "search_criteria": { ..., "departure_date": "2025-12-15", "return_date": "2025-12-20" },
+  "metadata": { ... },
+  "flights": [ outbound flights ],
+  "return_flights": [ return flights ]
+}
+```
+
+Full example: [example_result_round_trip.json](assignment/example_result_round_trip.json).
 
 These optional fields filter and sort the results:
 
@@ -88,7 +166,18 @@ curl http://127.0.0.1:8080/api/v1/flights/search/multi-city -d '{
 }'
 ```
 
-The response is `{ "trips": [...] }`, with one search result per route.
+The response has one search result per route, in the order of the request:
+
+```
+{
+  "trips": [
+    { "search_criteria": { "origin": "CGK", ... }, "metadata": { ... }, "flights": [ ... ] },
+    { "search_criteria": { "origin": "DPS", ... }, "metadata": { ... }, "flights": [ ... ] }
+  ]
+}
+```
+
+Full example: [example_result_multi_city.json](assignment/example_result_multi_city.json).
 
 ### Errors
 
@@ -114,10 +203,19 @@ handler      validates the request
 
 **The merged result is cached, before filtering.** Changing a filter or the sort order therefore does not query the providers again. A first search takes about 200 to 400 ms, as long as the slowest provider; a cached one takes about a millisecond. Prices can be up to 5 minutes old. Incomplete results are not cached, so a failed provider is tried again on the next search. Each repo also offers `SearchWithCache` for providers that need their own cache lifetime; the aggregation does not use it.
 
-**Best value** combines price, duration and stops into a score. The weights are configurable.
+**Best value** combines price, duration and stops into a score. A higher score ranks first.
 
 ```
 0.60 × lowest price / price  +  0.25 × shortest duration / duration  +  0.15 / (1 + stops)
+```
+
+To adjust the weights, edit `best_value` in `cmd/config/config.yaml` and restart the server. They must not be negative and must add up to 1, otherwise the server does not start.
+
+```yaml
+best_value:
+  price_weight: 0.6
+  duration_weight: 0.25
+  stops_weight: 0.15
 ```
 
 **Times stay local to each airport**, as on a ticket, and the search date is the local date of departure. Durations are calculated from the timestamps with their timezones (WIB, WITA, WIT), not taken from the provider.
