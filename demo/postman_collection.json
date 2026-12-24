@@ -1,0 +1,297 @@
+{
+  "info": {
+    "description": "Demo requests. Restart the server first, then send them from top to bottom. 2.1 and 3.1 need the demo data, see the Demo section in README.md.",
+    "name": "BookCabin Flight Search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "name": "1.1 One way: basic search",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"returnDate\": null,\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: 13 flights, cache_hit false, QZ532 first (best value)",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.2 One way: same search, cheapest first",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\",\n  \"sortBy\": \"price_asc\"\n}"
+            },
+            "description": "Expected: 13 flights, cache_hit true, QZ7250 first (Rp485.000)",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.3 One way: direct flights up to Rp1.000.000",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\",\n  \"sortBy\": \"price_asc\",\n  \"filters\": { \"maxStops\": 0, \"maxPrice\": 1000000 }\n}"
+            },
+            "description": "Expected: 5 flights, all direct: QZ532, QZ520, QZ524, JT742, JT740",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.4 One way: Garuda Indonesia and Batik Air, departing 06:00 to 12:00",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\",\n  \"sortBy\": \"departure_time\",\n  \"filters\": {\n    \"airlines\": [\"GA\", \"Batik Air\"],\n    \"departureTime\": { \"from\": \"06:00\", \"to\": \"12:00\" }\n  }\n}"
+            },
+            "description": "Expected: 3 flights in order of departure: GA400, ID6514, GA410",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.5 One way: invalid request",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"CGK\",\n  \"departureDate\": \"15-12-2025\",\n  \"passengers\": 0,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: status 400, listing all three problems",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "1. One way"
+    },
+    {
+      "item": [
+        {
+          "name": "2.1 Round trip: basic search",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"returnDate\": \"2025-12-20\",\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: 13 flights and 4 return_flights, QZ901 first (without the demo data: return_flights is [])",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.2 Round trip: return before departure",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"origin\": \"CGK\",\n  \"destination\": \"DPS\",\n  \"departureDate\": \"2025-12-15\",\n  \"returnDate\": \"2025-12-10\",\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: status 400, returnDate must not be before departureDate",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "raw": "{{baseUrl}}"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "2. Round trip"
+    },
+    {
+      "item": [
+        {
+          "name": "3.1 Multi-city: Jakarta to Bali to Surabaya to Jakarta",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"segments\": [\n    { \"origin\": \"CGK\", \"destination\": \"DPS\", \"departureDate\": \"2025-12-15\" },\n    { \"origin\": \"DPS\", \"destination\": \"SUB\", \"departureDate\": \"2025-12-18\" },\n    { \"origin\": \"SUB\", \"destination\": \"CGK\", \"departureDate\": \"2025-12-20\" }\n  ],\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: 3 trips with 13, 4 and 4 flights; cache_hit is true for the first trip only (without the demo data: 13, 0 and 0)",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "multi-city"
+              ],
+              "raw": "{{baseUrl}}/multi-city"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3.2 Multi-city: only one route",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"segments\": [\n    { \"origin\": \"CGK\", \"destination\": \"DPS\", \"departureDate\": \"2025-12-15\" }\n  ],\n  \"passengers\": 1,\n  \"cabinClass\": \"economy\"\n}"
+            },
+            "description": "Expected: status 400, segments must contain 2 to 5 routes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "multi-city"
+              ],
+              "raw": "{{baseUrl}}/multi-city"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "3. Multi-city"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080/api/v1/flights/search"
+    }
+  ]
+}
