@@ -128,7 +128,7 @@ For a **round trip**, set `returnDate`. The return flights are listed in `return
 }
 ```
 
-Full example: [example_result_round_trip.json](assignment/example_result_round_trip.json).
+Full example: [example_result_round_trip.json](assignment/example_result_round_trip.json). Its return flights are sample data, because the supplied data only has CGK to DPS on 2025-12-15.
 
 These optional fields filter and sort the results:
 
@@ -177,7 +177,7 @@ The response has one search result per route, in the order of the request:
 }
 ```
 
-Full example: [example_result_multi_city.json](assignment/example_result_multi_city.json).
+Full example: [example_result_multi_city.json](assignment/example_result_multi_city.json). The flights of its second route are sample data for the same reason.
 
 ### Errors
 
@@ -223,19 +223,3 @@ best_value:
 **Invalid flights are skipped and logged**, for example when the arrival is not after the departure or a required field is missing. Missing optional fields are accepted. Prices must be in IDR, because they are compared directly.
 
 **Price comparison** is done across providers for the same route and date, because no flight in the supplied data is sold by more than one provider.
-
-## Notes on the supplied data
-
-- The data only contains CGK to DPS on 2025-12-15, so return flights and other routes come back empty.
-- That search returns 13 flights. `assignment/expected_result.json` says 15, but the four files contain 13.
-- The `timestamp` values in `assignment/expected_result.json` are in 2024 while its `datetime` values are in 2025. The API calculates them from `datetime`.
-- Garuda's GA315 lists Surabaya as its destination, but its segments continue to Denpasar. It is treated as CGK to DPS with one stop.
-- Batik Air's ID7042 states a travel time of 3h 5m, but its times give 4h 5m. The API returns 4h 5m.
-- `assignment/example_result_round_trip.json` and `assignment/example_result_multi_city.json` were added to show the response formats. Their flights numbered 901 and 902 are made up and are not returned by the API.
-
-## Limitations
-
-- The cache and rate limits are kept in memory per server. Running several servers would need a shared store such as Redis.
-- Identical searches that arrive together before the cache is filled each query the providers.
-- Results are not paginated, since a search returns few flights. Pagination would be applied after sorting, on the cached result.
-- With real APIs, the clients would need to receive the search criteria. The mock returns the same data for every search.
