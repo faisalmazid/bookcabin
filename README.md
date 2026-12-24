@@ -187,49 +187,6 @@ Full example: [example_result_multi_city.json](assignment/example_result_multi_c
 | 502 | All providers failed. If only some fail, the other results are returned and `providers_failed` is above 0. |
 | 500 | Unexpected error |
 
-## Demo
-
-`demo/requests.http` has nine ready-made requests, each with its expected result.
-
-**Why there is extra demo data:** the supplied files only have flights from CGK to DPS on 2025-12-15. With them, a round trip always has an empty `return_flights`, and a multi-city search only finds flights for that one route. To show both features with flights in the results, `internal/mock/demo` has copies of the supplied files with 12 made-up flights added:
-
-| Route | Date | Added flights |
-|---|---|---|
-| DPS to CGK | 2025-12-20 | GA901, JT901, ID901, QZ901 |
-| DPS to SUB | 2025-12-18 | GA902, JT902, ID902, QZ902 |
-| SUB to CGK | 2025-12-20 | GA903, JT903, ID903, QZ903 |
-
-The supplied flights are unchanged in these copies. The server uses the original files by default; the demo data is only used after step 1.
-
-1. In `internal/mock/mock.go`, add `demo/` to the four `go:embed` lines:
-
-   ```go
-   //go:embed demo/garuda_indonesia_search_response.json
-   //go:embed demo/lion_air_search_response.json
-   //go:embed demo/batik_air_search_response.json
-   //go:embed demo/airasia_search_response.json
-   ```
-
-2. Start the server with `go run ./cmd/server`. If it is already running, stop it first with Ctrl+C: this loads the new data and empties the cache.
-
-3. Open `demo/requests.http` in VS Code with the [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension and click **Send Request** above each request, from top to bottom. In another client such as Postman, copy the URL and the body.
-
-   | Request | Shows | Expected result |
-   |---|---|---|
-   | 1.1 | One way | 13 flights, best value first, `cache_hit` is `false` |
-   | 1.2 | Sorting by price, and the cache | 13 flights, cheapest first, `cache_hit` is `true` |
-   | 1.3 | Direct flights up to Rp1.000.000 | 5 flights |
-   | 1.4 | Two airlines, departing 06:00 to 12:00 | 3 flights |
-   | 1.5 | Invalid request | 400 with three problems |
-   | 2.1 | Round trip | 13 outbound and 4 return flights |
-   | 2.2 | Return before departure | 400 |
-   | 3.1 | Multi-city, three routes | 13, 4 and 4 flights |
-   | 3.2 | Multi-city with one route | 400 |
-
-4. Afterwards, remove `demo/` from the four lines and restart the server to return to the supplied data.
-
-Rarely, AirAsia still fails after its retries, and its flights are then missing from the results. Send the request again: incomplete results are not cached.
-
 ## Design choices
 
 ```
@@ -323,3 +280,46 @@ The order matters: the first middleware is the outermost. A search here runs `Re
 3. If it has settings, add them to `ProviderConfig` in `internal/config/config.go`, including its `validate` method, and to each provider in `cmd/config/config.yaml`.
 
 The searching, normalizing and merging code does not change. A circuit breaker or metrics could be added the same way.
+
+## Demo
+
+`demo/requests.http` has nine ready-made requests, each with its expected result.
+
+**Why there is extra demo data:** the supplied files only have flights from CGK to DPS on 2025-12-15. With them, a round trip always has an empty `return_flights`, and a multi-city search only finds flights for that one route. To show both features with flights in the results, `internal/mock/demo` has copies of the supplied files with 12 made-up flights added:
+
+| Route | Date | Added flights |
+|---|---|---|
+| DPS to CGK | 2025-12-20 | GA901, JT901, ID901, QZ901 |
+| DPS to SUB | 2025-12-18 | GA902, JT902, ID902, QZ902 |
+| SUB to CGK | 2025-12-20 | GA903, JT903, ID903, QZ903 |
+
+The supplied flights are unchanged in these copies. The server uses the original files by default; the demo data is only used after step 1.
+
+1. In `internal/mock/mock.go`, add `demo/` to the four `go:embed` lines:
+
+   ```go
+   //go:embed demo/garuda_indonesia_search_response.json
+   //go:embed demo/lion_air_search_response.json
+   //go:embed demo/batik_air_search_response.json
+   //go:embed demo/airasia_search_response.json
+   ```
+
+2. Start the server with `go run ./cmd/server`. If it is already running, stop it first with Ctrl+C: this loads the new data and empties the cache.
+
+3. Open `demo/requests.http` in VS Code with the [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension and click **Send Request** above each request, from top to bottom. In another client such as Postman, copy the URL and the body.
+
+   | Request | Shows | Expected result |
+   |---|---|---|
+   | 1.1 | One way | 13 flights, best value first, `cache_hit` is `false` |
+   | 1.2 | Sorting by price, and the cache | 13 flights, cheapest first, `cache_hit` is `true` |
+   | 1.3 | Direct flights up to Rp1.000.000 | 5 flights |
+   | 1.4 | Two airlines, departing 06:00 to 12:00 | 3 flights |
+   | 1.5 | Invalid request | 400 with three problems |
+   | 2.1 | Round trip | 13 outbound and 4 return flights |
+   | 2.2 | Return before departure | 400 |
+   | 3.1 | Multi-city, three routes | 13, 4 and 4 flights |
+   | 3.2 | Multi-city with one route | 400 |
+
+4. Afterwards, remove `demo/` from the four lines and restart the server to return to the supplied data.
+
+Rarely, AirAsia still fails after its retries, and its flights are then missing from the results. Send the request again: incomplete results are not cached.
