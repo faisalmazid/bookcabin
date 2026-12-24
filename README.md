@@ -238,7 +238,7 @@ The order matters: the first middleware is the outermost. A search here runs `Re
 
 ## Demo
 
-`demo` has nine ready-made requests, each with its expected result, in two formats: `requests.http` for the VS Code REST Client extension and `postman_collection.json` for Postman.
+`demo/postman_collection.json` has nine ready-made Postman requests, each with its expected result in the description.
 
 **Why there is extra demo data:** the supplied files only have flights from CGK to DPS on 2025-12-15. With them, a round trip always has an empty `return_flights`, and a multi-city search only finds flights for that one route. To show both features with flights in the results, `internal/mock/demo` has copies of the supplied files with 12 made-up flights added:
 
@@ -261,10 +261,7 @@ The supplied flights are unchanged in these copies. The server uses the original
 
 2. Start the server with `go run ./cmd/server`. If it is already running, stop it first with Ctrl+C: this loads the new data and empties the cache.
 
-3. Send the requests from top to bottom, in either client:
-
-   - **Postman:** click **Import** and choose `demo/postman_collection.json`. Open a request and click **Send**. Its description has the expected result.
-   - **VS Code:** open `demo/requests.http` with the [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension and click **Send Request** above each request.
+3. In Postman, click **Import** and choose `demo/postman_collection.json`. Then open each request and click **Send**, from top to bottom.
 
    | Request | Shows | Expected result |
    |---|---|---|
