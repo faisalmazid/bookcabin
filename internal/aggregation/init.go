@@ -43,10 +43,10 @@ func New(
 		timeout: cfg.ProviderTimeout,
 		cache:   pkgMemcache.New[string, Result](cfg.Cache.Size, cfg.Cache.TTL),
 		providers: []provider{
-			newProvider(log, modelGarudaIndonesia.Name, garudaIndonesia.Search, aggregationNormalize.GarudaIndonesia),
-			newProvider(log, modelLionAir.Name, lionAir.Search, aggregationNormalize.LionAir),
-			newProvider(log, modelBatikAir.Name, batikAir.Search, aggregationNormalize.BatikAir),
-			newProvider(log, modelAirasia.Name, airAsia.Search, aggregationNormalize.AirAsia),
+			newProvider(log, modelGarudaIndonesia.Name, garudaIndonesia.Search, modelGarudaIndonesia.SearchCriteria{}, aggregationNormalize.GarudaIndonesia),
+			newProvider(log, modelLionAir.Name, lionAir.Search, modelLionAir.SearchCriteria{}, aggregationNormalize.LionAir),
+			newProvider(log, modelBatikAir.Name, batikAir.Search, modelBatikAir.SearchCriteria{}, aggregationNormalize.BatikAir),
+			newProvider(log, modelAirasia.Name, airAsia.Search, modelAirasia.SearchCriteria{}, aggregationNormalize.AirAsia),
 		},
 	}
 }
@@ -56,16 +56,17 @@ type provider struct {
 	search func(ctx context.Context, criteria modelGeneral.SearchCriteria) ([]modelGeneral.Flight, error)
 }
 
-func newProvider[F any](
+func newProvider[C, F any](
 	log *slog.Logger,
 	name string,
-	search func(context.Context, modelGeneral.SearchCriteria) ([]F, error),
+	search func(context.Context, C) ([]F, error),
+	providerCriteria C,
 	normalize func(F) (modelGeneral.Flight, error),
 ) provider {
 	return provider{
 		name: name,
 		search: func(ctx context.Context, criteria modelGeneral.SearchCriteria) ([]modelGeneral.Flight, error) {
-			raws, err := search(ctx, criteria)
+			raws, err := search(ctx, providerCriteria)
 			if err != nil {
 				return nil, err
 			}

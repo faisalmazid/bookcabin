@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/faisalmazid/bookcabin/internal/config"
-	modelGeneral "github.com/faisalmazid/bookcabin/internal/model/general"
+	modelAirasia "github.com/faisalmazid/bookcabin/internal/model/airasia"
 )
 
 type stubClient struct {
@@ -43,7 +43,7 @@ func TestSearchWithCache(t *testing.T) {
 	r := newTestRepo(client)
 
 	for range 2 {
-		flights, err := r.SearchWithCache(context.Background(), modelGeneral.SearchCriteria{Origin: "CGK"})
+		flights, err := r.SearchWithCache(context.Background(), modelAirasia.SearchCriteria{})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -62,7 +62,7 @@ func TestSearchDoesNotCache(t *testing.T) {
 	r := newTestRepo(client)
 
 	for range 2 {
-		if _, err := r.Search(context.Background(), modelGeneral.SearchCriteria{}); err != nil {
+		if _, err := r.Search(context.Background(), modelAirasia.SearchCriteria{}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -74,7 +74,7 @@ func TestSearchDoesNotCache(t *testing.T) {
 func TestSearchHonoursContext(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Millisecond)
 	defer cancel()
-	_, err := newTestRepo(&stubClient{hangs: true}).Search(ctx, modelGeneral.SearchCriteria{})
+	_, err := newTestRepo(&stubClient{hangs: true}).Search(ctx, modelAirasia.SearchCriteria{})
 	if !errors.Is(err, context.DeadlineExceeded) {
 		t.Errorf("got %v, want DeadlineExceeded", err)
 	}
@@ -82,11 +82,11 @@ func TestSearchHonoursContext(t *testing.T) {
 
 func TestSearchWithCacheDoesNotCacheFailure(t *testing.T) {
 	r := newTestRepo(&stubClient{failures: 3})
-	if _, err := r.SearchWithCache(context.Background(), modelGeneral.SearchCriteria{}); !errors.Is(err, ErrUnavailable) {
+	if _, err := r.SearchWithCache(context.Background(), modelAirasia.SearchCriteria{}); !errors.Is(err, ErrUnavailable) {
 		t.Fatalf("got %v, want ErrUnavailable", err)
 	}
 
-	if flights, err := r.SearchWithCache(context.Background(), modelGeneral.SearchCriteria{}); err != nil || len(flights) != 4 {
+	if flights, err := r.SearchWithCache(context.Background(), modelAirasia.SearchCriteria{}); err != nil || len(flights) != 4 {
 		t.Errorf("got (%d flights, %v), want (4, nil)", len(flights), err)
 	}
 }
@@ -95,7 +95,7 @@ func TestSearchRetriesTemporaryFailure(t *testing.T) {
 	client := &stubClient{failures: 2}
 	r := newTestRepo(client)
 
-	flights, err := r.Search(context.Background(), modelGeneral.SearchCriteria{})
+	flights, err := r.Search(context.Background(), modelAirasia.SearchCriteria{})
 	if err != nil || len(flights) != 4 {
 		t.Errorf("got (%d flights, %v), want (4, nil)", len(flights), err)
 	}

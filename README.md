@@ -225,10 +225,10 @@ Each repo combines them with `Chain` in its `init.go`:
 
 ```go
 r.search = pkgMiddleware.Chain(r.searchProvider,
-	pkgMiddleware.Retry[modelGeneral.SearchCriteria, []modelLionAir.Flight](
+	pkgMiddleware.Retry[modelLionAir.SearchCriteria, []modelLionAir.Flight](
 		cfg.Retry.Attempts, cfg.Retry.BaseDelay, isRetryable,
 	),
-	pkgMiddleware.RateLimit[modelGeneral.SearchCriteria, []modelLionAir.Flight](
+	pkgMiddleware.RateLimit[modelLionAir.SearchCriteria, []modelLionAir.Flight](
 		pkgRatelimit.New(cfg.RateLimit.PerSecond, cfg.RateLimit.Burst),
 	),
 )

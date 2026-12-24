@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/faisalmazid/bookcabin/internal/config"
-	modelGeneral "github.com/faisalmazid/bookcabin/internal/model/general"
+	modelBatikAir "github.com/faisalmazid/bookcabin/internal/model/batik_air"
 )
 
 type stubClient struct {
@@ -43,7 +43,7 @@ func TestSearchWithCache(t *testing.T) {
 	r := newTestRepo(client)
 
 	for range 2 {
-		flights, err := r.SearchWithCache(context.Background(), modelGeneral.SearchCriteria{Origin: "CGK"})
+		flights, err := r.SearchWithCache(context.Background(), modelBatikAir.SearchCriteria{})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -62,7 +62,7 @@ func TestSearchDoesNotCache(t *testing.T) {
 	r := newTestRepo(client)
 
 	for range 2 {
-		if _, err := r.Search(context.Background(), modelGeneral.SearchCriteria{}); err != nil {
+		if _, err := r.Search(context.Background(), modelBatikAir.SearchCriteria{}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -74,7 +74,7 @@ func TestSearchDoesNotCache(t *testing.T) {
 func TestSearchHonoursContext(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Millisecond)
 	defer cancel()
-	_, err := newTestRepo(&stubClient{hangs: true}).Search(ctx, modelGeneral.SearchCriteria{})
+	_, err := newTestRepo(&stubClient{hangs: true}).Search(ctx, modelBatikAir.SearchCriteria{})
 	if !errors.Is(err, context.DeadlineExceeded) {
 		t.Errorf("got %v, want DeadlineExceeded", err)
 	}
@@ -84,7 +84,7 @@ func TestSearchRetriesTemporaryFailure(t *testing.T) {
 	client := &stubClient{failures: 2}
 	r := newTestRepo(client)
 
-	flights, err := r.Search(context.Background(), modelGeneral.SearchCriteria{})
+	flights, err := r.Search(context.Background(), modelBatikAir.SearchCriteria{})
 	if err != nil || len(flights) != 3 {
 		t.Errorf("got (%d flights, %v), want (3, nil)", len(flights), err)
 	}

@@ -24,14 +24,14 @@ const providerTimeout = 2 * time.Second
 
 var errProvider = errors.New("provider failed")
 
-type stubRepo[F any] struct {
+type stubRepo[C, F any] struct {
 	flights []F
 	err     error
 	delay   time.Duration
 	calls   int
 }
 
-func (s *stubRepo[F]) Search(ctx context.Context, _ modelGeneral.SearchCriteria) ([]F, error) {
+func (s *stubRepo[C, F]) Search(ctx context.Context, _ C) ([]F, error) {
 	s.calls++
 	select {
 	case <-ctx.Done():
@@ -41,15 +41,15 @@ func (s *stubRepo[F]) Search(ctx context.Context, _ modelGeneral.SearchCriteria)
 	}
 }
 
-func (s *stubRepo[F]) SearchWithCache(context.Context, modelGeneral.SearchCriteria) ([]F, error) {
+func (s *stubRepo[C, F]) SearchWithCache(context.Context, C) ([]F, error) {
 	panic("the aggregation must not use the cache of a repo")
 }
 
 type stubs struct {
-	garuda  stubRepo[modelGarudaIndonesia.Flight]
-	lion    stubRepo[modelLionAir.Flight]
-	batik   stubRepo[modelBatikAir.Flight]
-	airasia stubRepo[modelAirasia.Flight]
+	garuda  stubRepo[modelGarudaIndonesia.SearchCriteria, modelGarudaIndonesia.Flight]
+	lion    stubRepo[modelLionAir.SearchCriteria, modelLionAir.Flight]
+	batik   stubRepo[modelBatikAir.SearchCriteria, modelBatikAir.Flight]
+	airasia stubRepo[modelAirasia.SearchCriteria, modelAirasia.Flight]
 }
 
 func (s *stubs) aggregation() AggregationInterface {

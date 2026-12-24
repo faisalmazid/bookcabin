@@ -6,7 +6,6 @@ import (
 	"slices"
 
 	"github.com/faisalmazid/bookcabin/internal/config"
-	modelGeneral "github.com/faisalmazid/bookcabin/internal/model/general"
 	modelLionAir "github.com/faisalmazid/bookcabin/internal/model/lion_air"
 	pkgMemcache "github.com/faisalmazid/bookcabin/internal/pkg/memcache"
 	pkgMiddleware "github.com/faisalmazid/bookcabin/internal/pkg/middleware"
@@ -18,16 +17,16 @@ type Client interface {
 }
 
 type LionAirInterface interface {
-	Search(ctx context.Context, criteria modelGeneral.SearchCriteria) ([]modelLionAir.Flight, error)
-	SearchWithCache(ctx context.Context, criteria modelGeneral.SearchCriteria) ([]modelLionAir.Flight, error)
+	Search(ctx context.Context, criteria modelLionAir.SearchCriteria) ([]modelLionAir.Flight, error)
+	SearchWithCache(ctx context.Context, criteria modelLionAir.SearchCriteria) ([]modelLionAir.Flight, error)
 }
 
 type lionair struct {
 	log    *slog.Logger
 	client Client
 
-	search          pkgMiddleware.Func[modelGeneral.SearchCriteria, []modelLionAir.Flight]
-	searchWithCache pkgMiddleware.Func[modelGeneral.SearchCriteria, []modelLionAir.Flight]
+	search          pkgMiddleware.Func[modelLionAir.SearchCriteria, []modelLionAir.Flight]
+	searchWithCache pkgMiddleware.Func[modelLionAir.SearchCriteria, []modelLionAir.Flight]
 }
 
 func New(log *slog.Logger, cfg config.ProviderConfig, client Client) LionAirInterface {
@@ -36,17 +35,17 @@ func New(log *slog.Logger, cfg config.ProviderConfig, client Client) LionAirInte
 		client: client,
 	}
 	r.search = pkgMiddleware.Chain(r.searchProvider,
-		pkgMiddleware.Retry[modelGeneral.SearchCriteria, []modelLionAir.Flight](
+		pkgMiddleware.Retry[modelLionAir.SearchCriteria, []modelLionAir.Flight](
 			cfg.Retry.Attempts, cfg.Retry.BaseDelay, isRetryable,
 		),
-		pkgMiddleware.RateLimit[modelGeneral.SearchCriteria, []modelLionAir.Flight](
+		pkgMiddleware.RateLimit[modelLionAir.SearchCriteria, []modelLionAir.Flight](
 			pkgRatelimit.New(cfg.RateLimit.PerSecond, cfg.RateLimit.Burst),
 		),
 	)
 	r.searchWithCache = pkgMiddleware.Chain(r.search,
 		pkgMiddleware.Cache(
 			pkgMemcache.New[string, []modelLionAir.Flight](cfg.Cache.Size, cfg.Cache.TTL),
-			modelGeneral.SearchCriteria.CacheKey,
+			modelLionAir.SearchCriteria.CacheKey,
 			slices.Clone[[]modelLionAir.Flight],
 		),
 	)
