@@ -236,38 +236,6 @@ r.search = pkgMiddleware.Chain(r.searchProvider,
 
 The order matters: the first middleware is the outermost. A search here runs `Retry → RateLimit → provider`, so every retry also waits for the rate limit. In the opposite order, retries would bypass it.
 
-**To add a middleware:**
-
-1. Create a function in `internal/pkg/middleware` that returns a `Middleware`. This one logs how long each call takes:
-
-   ```go
-   func Log[Req, Resp any](log *slog.Logger, provider string) Middleware[Req, Resp] {
-   	return func(next Func[Req, Resp]) Func[Req, Resp] {
-   		return func(ctx context.Context, req Req) (Resp, error) {
-   			start := time.Now()
-   			resp, err := next(ctx, req)
-   			log.InfoContext(ctx, "provider called",
-   				slog.String("provider", provider),
-   				slog.Duration("took", time.Since(start)),
-   				slog.Any("error", err))
-   			return resp, err
-   		}
-   	}
-   }
-   ```
-
-   Code before `next` runs before the call, and code after it runs after the call. Returning without calling `next` skips the provider, as `Cache` does.
-
-2. Add it to `Chain` in the repos that need it, at the right position. Placed first, this one measures the whole search including retries; placed last, it measures each attempt.
-
-   ```go
-   pkgMiddleware.Log[modelGeneral.SearchCriteria, []modelLionAir.Flight](log, modelLionAir.Name),
-   ```
-
-3. If it has settings, add them to `ProviderConfig` in `internal/config/config.go`, including its `validate` method, and to each provider in `cmd/config/config.yaml`.
-
-The searching, normalizing and merging code does not change. A circuit breaker or metrics could be added the same way.
-
 ## Demo
 
 `demo` has nine ready-made requests, each with its expected result, in two formats: `requests.http` for the VS Code REST Client extension and `postman_collection.json` for Postman.
