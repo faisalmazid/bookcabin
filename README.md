@@ -26,8 +26,6 @@ go test ./...
 
 ### Search: `POST /api/v1/flights/search`
 
-Bash:
-
 ```bash
 curl http://127.0.0.1:8080/api/v1/flights/search -d '{
   "origin": "CGK",
@@ -37,15 +35,6 @@ curl http://127.0.0.1:8080/api/v1/flights/search -d '{
   "passengers": 1,
   "cabinClass": "economy"
 }'
-```
-
-PowerShell:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8080/api/v1/flights/search -Method Post -Body '{
-  "origin": "CGK", "destination": "DPS", "departureDate": "2025-12-15",
-  "returnDate": null, "passengers": 1, "cabinClass": "economy"
-}' | ConvertTo-Json -Depth 10
 ```
 
 Example response, shortened to one of the 13 flights:
