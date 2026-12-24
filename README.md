@@ -326,3 +326,29 @@ The supplied flights are unchanged in these copies. The server uses the original
 4. Afterwards, remove `demo/` from the four lines and restart the server to return to the supplied data.
 
 Rarely, AirAsia still fails after its retries, and its flights are then missing from the results. Send the request again: incomplete results are not cached.
+
+### Simulating slow or failing providers
+
+The delay and success rate of each provider are set under `mock` in `cmd/config/config.yaml`:
+
+```yaml
+mock:
+  airasia:
+    min_delay: 50ms
+    max_delay: 150ms
+    success_rate: 0.9
+```
+
+- Each call takes a random time between `min_delay` and `max_delay`. For a fixed delay, set both to the same value.
+- `success_rate` is the share of calls that succeed: above 0, up to 1 (never fails). It applies to each attempt, so with three attempts a rate of 0.9 fails about 1 search in 1,000.
+
+Restart the server after each change, then send request 1.1. Some examples:
+
+| Change | Result |
+|---|---|
+| `batik_air`: both delays `1s` | 13 flights in about 1 second, because a search waits for the slowest provider. Sent again, it takes about a millisecond, from the cache. |
+| `airasia`: both delays `3s` | 9 flights after 2 seconds, `providers_failed` is 1. AirAsia exceeds `aggregation.provider_timeout`. |
+| `airasia`: `success_rate: 0.001` | 9 flights, `providers_failed` is 1. AirAsia still fails after its retries. |
+| All four: `success_rate: 0.001` | 502, because no provider is available |
+
+To undo the changes, run `git restore cmd/config/config.yaml` and restart the server.
